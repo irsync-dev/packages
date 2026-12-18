@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>irsync package repository</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  pre { background: #f2f2f2; padding: 0.8rem; overflow-x: auto; }
+  @media (prefers-color-scheme: dark) { body { background: #151515; color: #ddd; } pre { background: #252525; } }
+</style>
+</head>
+<body>
+<h1>irsync package repository</h1>
+<p>Signed packages for <a href="https://irsync.org">irsync</a>, for Debian and Ubuntu (apt) and Fedora and RHEL (dnf), in three channels. <b>stable</b> has stable releases only.
+<b>beta</b> has beta and stable releases, and <b>alpha</b> all three: pick one channel per machine.
+The commands below are for stable; for another channel, see <a href="#channels">Other channels</a>.</p>
+
+<h2>Debian, Ubuntu</h2>
+<pre>sudo install -d /etc/apt/keyrings
+sudo curl -fsSL https://dist.irsync.org/irsync.gpg -o /etc/apt/keyrings/irsync.gpg
+echo "deb [signed-by=/etc/apt/keyrings/irsync.gpg] https://dist.irsync.org/apt stable main" \
+  | sudo tee /etc/apt/sources.list.d/irsync.list
+sudo apt update
+sudo apt install irsync</pre>
+
+<h2>Fedora, RHEL</h2>
+<pre>sudo curl -fsSL https://dist.irsync.org/irsync.repo -o /etc/yum.repos.d/irsync.repo
+sudo dnf install irsync</pre>
+
+<h2 id="channels">Other channels</h2>
+<p>For apt, write <code>beta</code> or <code>alpha</code> instead of <code>stable</code> in the
+<code>deb</code> line. For dnf, download <code>irsync-beta.repo</code> or <code>irsync-alpha.repo</code>
+instead of <code>irsync.repo</code>, and remove the others from <code>/etc/yum.repos.d</code>:</p>
+<pre>sudo curl -fsSL https://dist.irsync.org/irsync-beta.repo -o /etc/yum.repos.d/irsync-beta.repo</pre>
+<p>apt and dnf order a pre-release such as <code>0.2.0~beta.1</code> below the stable
+<code>0.2.0</code>, so the stable release replaces it when it comes out.</p>
+
+<p>Both install <code>/usr/bin/irsync</code> and <code>/usr/bin/fileset</code>. The signing key is
+<a href="irsync.asc">irsync.asc</a> (key owner: irsync releases &lt;releases@irsync.org&gt;).</p>
+</body>
+</html>
