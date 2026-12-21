@@ -9,42 +9,124 @@
       name="description"
       content="The signed apt and dnf repositories of irsync, and the commands that set them up on Debian, Ubuntu, Fedora and RHEL."
     />
+    <!-- The page at dist.irsync.org. site/build.py --dist builds it once per
+         channel (site/tools/dist_page.py): the commands are for that
+         channel, and the beta badge and note show only for a beta or an
+         alpha. The release copies the one of the most stable channel that
+         has a package into the packages repo (packaging/repo_page.py). Its
+         stylesheet, fonts and icon sit next to it; its links go to
+         irsync.org. -->
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="tokens.css" />
+    <!-- Fetch the fonts alongside the stylesheet, not after it, so the page
+         does not first draw in a fallback font. -->
+    <link
+      rel="preload"
+      href="fonts/barlow-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/barlow-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/barlow-semi-condensed-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/atkinson-hyperlegible-next-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/jetbrains-mono-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <!-- The page at dist.irsync.org. packaging/repo_page.py writes it into the
-       packages repo and fills in the marked regions: the commands are for the
-       most stable channel that has a package, and the beta badge and note show
-       only while that is not stable. -->
-  <body>
+  <body class="mx-auto max-w-[1120px] px-5 pb-12 sm:px-10">
     <header>
-      <nav aria-label="Site">
-        <p>
-          <a class="home" href="https://irsync.org/"
-            ><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13.2 18.8 21 11" stroke="currentColor" stroke-width="4" fill="none" /><circle cx="8.5" cy="23.5" r="5.5" fill="none" stroke="currentColor" stroke-width="4" /><circle cx="23.5" cy="8.5" r="7.5" fill="currentColor" /></svg>irsync</a
+      <nav
+        aria-label="Site"
+        class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-6 font-display"
+      >
+        <p class="flex items-center gap-3">
+          <a
+            class="-my-2 inline-flex items-center gap-2 py-2 text-heading leading-none font-semibold text-base-content no-underline"
+            href="https://irsync.org/"
+            ><svg class="size-[0.9em] flex-none text-aqua" viewBox="0 0 32 32" aria-hidden="true"><path d="M13.2 18.8 21 11" stroke="currentColor" stroke-width="4" fill="none" /><circle cx="8.5" cy="23.5" r="5.5" fill="none" stroke="currentColor" stroke-width="4" /><circle cx="23.5" cy="8.5" r="7.5" fill="currentColor" /></svg>irsync</a
           >
-          <span class="badge">beta</span>
+          <!-- The build fills the marked regions from the release versions
+               in git (site/tools/versions.py). The badge shows only while
+               there is no stable release. -->
+          <span
+            class="rounded-selector bg-signal px-2 py-0.5 text-small leading-tight font-semibold text-on-signal"
+            >beta</span
+          >
         </p>
-        <ul>
-          <li><a href="https://irsync.org/book/">Documentation</a></li>
-          <li><a href="https://github.com/irsync-dev/irsync">Source</a></li>
+        <ul class="flex flex-wrap gap-x-6 gap-y-1 text-label">
+          <li>
+            <a
+              class="-my-3 inline-block py-3 text-base-content no-underline hover:underline aria-[current=page]:underline"
+              href="https://irsync.org/fileset/"
+              >fileset</a
+            >
+          </li>
+          <li>
+            <a
+              class="-my-3 inline-block py-3 text-base-content no-underline hover:underline aria-[current=page]:underline"
+              href="https://irsync.org/filegen/"
+              >filegen</a
+            >
+          </li>
+          <li class="flex items-baseline gap-x-1.5">
+            <a
+              id="docs-link"
+              class="-my-3 inline-block py-3 text-base-content no-underline hover:underline"
+              href="https://irsync.org/book/"
+              >Documentation</a
+            >
+            <!-- On the landing page, the build puts the version switcher
+                 here, as in the book's top bar (site/tools/switcher.py). -->
+            <!-- switcher --><!-- /switcher -->
+          </li>
+          <li>
+            <a
+              class="-my-3 inline-block py-3 text-base-content no-underline hover:underline"
+              href="https://github.com/irsync-dev/irsync"
+              >Source</a
+            >
+          </li>
         </ul>
       </nav>
     </header>
 
-    <main>
-      <h1>Install irsync with apt or dnf</h1>
-      <p class="lede">
+    <main class="max-w-[46em] pt-4 pb-10 sm:pt-6">
+      <h1 id="headline" class="max-w-[18ch] text-display">Install irsync with apt or dnf</h1>
+      <p class="mt-4 max-w-[36em] text-lede">
         Signed packages for Debian, Ubuntu, Fedora and RHEL, on x86_64 and
-        arm64. They install <code>irsync</code> and <code>fileset</code>, and
-        new releases arrive with your system's updates.
+        arm64. They install <code>irsync</code> and
+        <a href="https://irsync.org/fileset/"><code>fileset</code></a>, and new
+        releases arrive with your system's updates.
+        <a href="https://irsync.org/book/introduction#install">Other ways to install</a>.
       </p>
-      <p class="note" role="note">
-        <strong>Beta.</strong>
+      <p
+        class="mt-5 border-l-4 border-signal py-1 pl-4 text-small"
+        role="note"
+      >
+        <strong class="font-condensed font-semibold">Beta.</strong>
         There is no stable release yet, so the commands below use the
         beta channel. It gets the stable release too, once that
         is out. The command line and the protocol may still change: keep a
@@ -52,68 +134,70 @@
         <a href="https://irsync.org/book/reference/limitations">Known limitations</a>.
       </p>
 
-      <section aria-labelledby="apt">
-      <h2 id="apt">Debian, Ubuntu</h2>
-      <div class="cmd">
-        <pre><span class="prompt">$</span> <span class="copy">sudo install -d /etc/apt/keyrings</span>
+      <section class="mt-10" aria-labelledby="apt">
+        <h2 id="apt" class="text-lede leading-tight">Debian, Ubuntu</h2>
+        <div class="cmd mt-3">
+            <pre><span class="prompt">$</span> <span class="copy">sudo install -d /etc/apt/keyrings</span>
 <span class="prompt">$</span> <span class="copy">sudo curl -fsSL https://dist.irsync.org/irsync.gpg -o /etc/apt/keyrings/irsync.gpg</span>
 <span class="prompt">$</span> <span class="copy">echo "deb [signed-by=/etc/apt/keyrings/irsync.gpg] https://dist.irsync.org/apt beta main" \
   | sudo tee /etc/apt/sources.list.d/irsync.list</span>
 <span class="prompt">$</span> <span class="copy">sudo apt update</span>
 <span class="prompt">$</span> <span class="copy">sudo apt install irsync</span></pre>
-      </div>
+          </div>
       </section>
 
-      <section aria-labelledby="dnf">
-      <h2 id="dnf">Fedora, RHEL</h2>
-      <div class="cmd">
-        <pre><span class="prompt">$</span> <span class="copy">sudo curl -fsSL https://dist.irsync.org/irsync-beta.repo -o /etc/yum.repos.d/irsync-beta.repo</span>
+      <section class="mt-10" aria-labelledby="dnf">
+        <h2 id="dnf" class="text-lede leading-tight">Fedora, RHEL</h2>
+        <div class="cmd mt-3">
+            <pre><span class="prompt">$</span> <span class="copy">sudo curl -fsSL https://dist.irsync.org/irsync-beta.repo -o /etc/yum.repos.d/irsync-beta.repo</span>
 <span class="prompt">$</span> <span class="copy">sudo dnf install irsync</span></pre>
-      </div>
+          </div>
       </section>
 
-      <section aria-labelledby="channels">
-      <h2 id="channels">Other channels</h2>
-      <p>
-        Pick one channel per machine. For apt, write its name in the
-        <code>deb</code> line. For dnf, download its file instead, and remove
-        the others from <code>/etc/yum.repos.d</code>.
-      </p>
-      <div class="table">
-        <table>
-          <thead>
-            <tr><th scope="col">Channel</th><th scope="col">Releases</th><th scope="col">File for dnf</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><code>stable</code></td><td>Stable only</td><td><a href="irsync.repo"><code>irsync.repo</code></a></td></tr>
-            <tr><td><code>beta</code></td><td>Beta and stable</td><td><a href="irsync-beta.repo"><code>irsync-beta.repo</code></a></td></tr>
-            <tr><td><code>alpha</code></td><td>All</td><td><a href="irsync-alpha.repo"><code>irsync-alpha.repo</code></a></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>
-        apt and dnf order a pre-release such as <code>0.2.0~beta.1</code> below
-        the stable <code>0.2.0</code>, so the stable release replaces it when
-        it comes out.
-      </p>
+      <section class="mt-10" aria-labelledby="channels">
+        <h2 id="channels" class="text-lede leading-tight">Other channels</h2>
+        <p class="mt-3">
+          Pick one channel per machine. For apt, write its name in the
+          <code>deb</code> line. For dnf, download its file instead, and remove
+          the others from <code>/etc/yum.repos.d</code>.
+        </p>
+        <div class="mt-3 overflow-x-auto">
+          <table class="w-full border-collapse text-left">
+            <thead class="font-condensed text-label">
+              <tr class="border-b-2 border-base-300"><th scope="col" class="py-2 pr-4 font-semibold">Channel</th><th scope="col" class="py-2 pr-4 font-semibold">Releases</th><th scope="col" class="py-2 font-semibold">File for dnf</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-base-300"><td class="py-2 pr-4"><code>stable</code></td><td class="py-2 pr-4">Stable only</td><td class="py-2"><a href="irsync.repo"><code>irsync.repo</code></a></td></tr>
+              <tr class="border-b border-base-300"><td class="py-2 pr-4"><code>beta</code></td><td class="py-2 pr-4">Beta and stable</td><td class="py-2"><a href="irsync-beta.repo"><code>irsync-beta.repo</code></a></td></tr>
+              <tr class="border-b border-base-300"><td class="py-2 pr-4"><code>alpha</code></td><td class="py-2 pr-4">All</td><td class="py-2"><a href="irsync-alpha.repo"><code>irsync-alpha.repo</code></a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3">
+          apt and dnf order a pre-release such as <code>0.2.0~beta.1</code> below
+          the stable <code>0.2.0</code>, so the stable release replaces it when
+          it comes out.
+        </p>
       </section>
 
-      <section aria-labelledby="key">
-      <h2 id="key">Signing key</h2>
-      <p>
-        apt and dnf check every download against
-        <a href="irsync.asc"><code>irsync.asc</code></a>, the key of irsync
-        releases &lt;releases@irsync.org&gt;.
-        <a href="https://irsync.org/book/how-to/verify-a-download#the-apt-and-dnf-signing-key"
-          >Check its fingerprint</a
-        >
-        once, when you add the repository.
-      </p>
+      <section class="mt-10" aria-labelledby="key">
+        <h2 id="key" class="text-lede leading-tight">Signing key</h2>
+        <p class="mt-3">
+          apt and dnf check every download against
+          <a href="irsync.asc"><code>irsync.asc</code></a>, the key of irsync
+          releases &lt;releases@irsync.org&gt;.
+          <a href="https://irsync.org/book/how-to/verify-a-download#the-apt-and-dnf-signing-key"
+            >Check its fingerprint</a
+          >
+          once, when you add the repository.
+        </p>
       </section>
     </main>
 
-    <footer>
-      <p>
+    <footer
+      class="flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-base-300 pt-6 font-display text-small text-muted"
+    >
+      <p class="max-w-[52ch]">
         irsync is built by
         <a href="https://github.com/lambdanature/">Michael Wildpaner</a> under
         the
@@ -121,37 +205,80 @@
           >MIT license</a
         >.
       </p>
-      <ul>
-        <li><a href="https://irsync.org/book/introduction#install">Other ways to install</a></li>
+      <ul class="flex flex-wrap gap-x-6 gap-y-3 sm:gap-y-1">
         <li><a href="https://irsync.org/book/introduction#get-help">Get help</a></li>
-        <li><a href="mailto:security@irsync.org">Report a security problem</a></li>
+        <li><a href="https://irsync.org/chat">Chat on Discord</a></li>
+        <li>
+          <a href="mailto:security@irsync.org">Report a security problem</a>
+        </li>
+        <li>
+          <a href="https://dev.irsync.org/dev/contributing/setup"
+            >Contributor guide</a
+          >
+        </li>
+        <li>
+          <a href="https://github.com/irsync-dev/irsync">Source on GitHub</a>
+        </li>
       </ul>
     </footer>
 
-    <!-- Where the script says "Copied" for a screen reader. -->
+    <!-- Where the script below says "Copied" for a screen reader; the
+         change of a button's label is not read out. -->
     <p id="copy-status" class="sr-only" role="status"></p>
 
-    <!-- Adds a Copy button to each strip, which copies all its commands
-         without the prompts. Without script the page is the same, minus the
-         buttons. -->
+    <!-- Adds a copy button to each command (.cmd), and, on the landing page,
+         turns each release version into a button that copies the install
+         command of its channel.
+         Without script the page is the same, minus the buttons: the
+         versions are plain text. On a touch screen the buttons are at least
+         44px high. -->
     <script>
       if (navigator.clipboard) {
         const status = document.getElementById("copy-status");
+        const say = (text) => {
+          status.textContent = text;
+          setTimeout(() => (status.textContent = ""), 1500);
+        };
         for (const cmd of document.querySelectorAll(".cmd")) {
           const button = document.createElement("button");
           button.type = "button";
+          button.className =
+            "btn btn-xs h-auto flex-none border-term-muted bg-transparent px-2 py-1 font-display text-small leading-tight font-semibold text-term-ink hover:bg-term-ink hover:text-term pointer-coarse:min-h-11 pointer-coarse:min-w-11";
           button.textContent = "Copy";
           button.onclick = () => {
-            const lines = [...cmd.querySelectorAll(".copy")].map((c) => c.textContent);
-            navigator.clipboard.writeText(lines.join("\n")).then(() => {
-              button.textContent = status.textContent = "Copied";
-              setTimeout(() => {
-                button.textContent = "Copy";
-                status.textContent = "";
-              }, 1500);
+            // Every command of the strip, one per line, without the prompts.
+            const text = [...cmd.querySelectorAll(".copy")].map((c) => c.textContent).join("\n");
+            navigator.clipboard.writeText(text).then(() => {
+              button.textContent = "Copied";
+              say("Copied");
+              setTimeout(() => (button.textContent = "Copy"), 1500);
             });
           };
           cmd.append(button);
+        }
+        // The install command, ending the way the version's channel needs
+        // (data-tail, written by the build).
+        const tail = document.getElementById("install-tail");
+        for (const version of document.querySelectorAll(".version")) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className =
+            "btn btn-xs h-auto border-base-300 px-2 py-0.5 [font:inherit] text-base-content pointer-coarse:min-h-11";
+          // Kept here, not read back from the button: a second click while
+          // it says "Copied" must not make that its label.
+          const label = version.textContent;
+          button.textContent = label;
+          button.title = "Copy the install command for " + label;
+          button.onclick = () => {
+            const command = tail.closest(".copy").cloneNode(true);
+            command.querySelector("#install-tail").textContent = version.dataset.tail;
+            navigator.clipboard.writeText(command.textContent).then(() => {
+              button.textContent = "Copied";
+              say("Copied the install command for " + label);
+              setTimeout(() => (button.textContent = label), 1500);
+            });
+          };
+          version.replaceWith(button);
         }
       }
     </script>
