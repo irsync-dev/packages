@@ -17,3 +17,22 @@ Description: One-way directory synchroniser in the mould of rsync, rebuilt for t
  two machines find each other and traverse NATs and firewalls without port
  forwarding, dynamic DNS or SSH tunnels.
 
+Package: irsync
+Architecture: amd64
+Version: 0.1.0~beta.12
+Priority: optional
+Section: utils
+Maintainer: irsync releases <releases@irsync.org>
+Installed-Size: 37727
+Filename: pool/beta/i/irsync/irsync_0.1.0-beta.12_amd64.deb
+Size: 15422992
+MD5sum: ec90e311c24edf8894e0c2500db3436d
+SHA1: 122ad5119d56d8a7a58e4f6e5d4d7acfa33c5923
+SHA256: 0c91f22994e967d9aa3d57150e46fc8811e5183d23c7716fe079b049ac8b30e6
+SHA512: 0529191d00d0ee8103188a42dbb7216164da3501e7484d60a6d2fc91a3a7bc65f8f8fc45fa6271a18dbcd46394d266345fe4f645a0c0c568d628a0c95c5decc0
+Homepage: https://irsync.org
+Description: One-way directory synchroniser in the mould of rsync, rebuilt for today's
+ networks. It runs on both ends of a transfer and connects through iroh, so
+ two machines find each other and traverse NATs and firewalls without port
+ forwarding, dynamic DNS or SSH tunnels.
+

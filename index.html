@@ -1,117 +1,115 @@
 <!doctype html>
+
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    
     <title>irsync packages for apt and dnf</title>
-    <meta
-      name="description"
-      content="The signed apt and dnf repositories of irsync, and the commands that set them up on Debian, Ubuntu, Fedora and RHEL."
-    />
-    <!-- The page at dist.irsync.org. site/build.py --dist builds it once per
-         channel (site/tools/dist_page.py): the commands are for that
-         channel, and the beta badge and note show only for a beta or an
-         alpha. The release copies the one of the most stable channel that
-         has a package into the packages repo (packaging/repo_page.py). Its
-         stylesheet, fonts and icon sit next to it; its links go to
-         irsync.org. -->
+    <meta name="description" content="The signed apt and dnf repositories of irsync, and the commands that set them up on Debian, Ubuntu, Fedora and RHEL." />
+    <link rel="canonical" href="https://dist.irsync.org/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dist.irsync.org/" />
+    <meta property="og:title" content="irsync packages for apt and dnf" />
+    <meta property="og:description" content="The signed apt and dnf repositories of irsync, and the commands that set them up on Debian, Ubuntu, Fedora and RHEL." />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <!-- Fetch the fonts alongside the stylesheet, not after it, so the page
-         does not first draw in a fallback font. -->
-    <link
-      rel="preload"
-      href="fonts/barlow-latin-400-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="fonts/barlow-latin-600-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="fonts/barlow-semi-condensed-latin-600-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="fonts/atkinson-hyperlegible-next-latin-400-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="fonts/jetbrains-mono-latin-400-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="stylesheet" href="style.css" />
+<!-- Fetch the fonts alongside the stylesheet, not after it, so the page
+     does not first draw in a fallback font. -->
+<link
+  rel="preload"
+  href="fonts/barlow-latin-400-normal.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<link
+  rel="preload"
+  href="fonts/barlow-latin-600-normal.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<link
+  rel="preload"
+  href="fonts/barlow-semi-condensed-latin-600-normal.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<link
+  rel="preload"
+  href="fonts/atkinson-hyperlegible-next-latin-400-normal.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<link
+  rel="preload"
+  href="fonts/jetbrains-mono-latin-400-normal.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<link rel="stylesheet" href="style.css" />
   </head>
   <body class="mx-auto max-w-[1120px] px-5 pb-12 sm:px-10">
-    <header>
-      <nav
-        aria-label="Site"
-        class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-6 font-display"
+    
+
+
+<header>
+  <nav
+    aria-label="Site"
+    class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-6 font-display"
+  >
+    <p class="flex items-center gap-3">
+      <a
+        class="-my-2 inline-flex items-center gap-2 py-2 text-heading leading-none font-semibold text-base-content no-underline"
+        href="https://irsync.org/"
+        ><svg class="size-[0.9em] flex-none text-aqua" viewBox="0 0 32 32" aria-hidden="true"><path d="M13.2 18.8 21 11" stroke="currentColor" stroke-width="4" fill="none" /><circle cx="8.5" cy="23.5" r="5.5" fill="none" stroke="currentColor" stroke-width="4" /><circle cx="23.5" cy="8.5" r="7.5" fill="currentColor" /></svg>irsync</a
       >
-        <p class="flex items-center gap-3">
-          <a
-            class="-my-2 inline-flex items-center gap-2 py-2 text-heading leading-none font-semibold text-base-content no-underline"
-            href="https://irsync.org/"
-            ><svg class="size-[0.9em] flex-none text-aqua" viewBox="0 0 32 32" aria-hidden="true"><path d="M13.2 18.8 21 11" stroke="currentColor" stroke-width="4" fill="none" /><circle cx="8.5" cy="23.5" r="5.5" fill="none" stroke="currentColor" stroke-width="4" /><circle cx="23.5" cy="8.5" r="7.5" fill="currentColor" /></svg>irsync</a
-          >
-          <!-- The build fills the marked regions from the release versions
-               in git (site/tools/versions.py). The badge shows only while
-               there is no stable release. -->
-          <span
-            class="rounded-selector bg-signal px-2 py-0.5 text-small leading-tight font-semibold text-on-signal"
-            >beta</span
-          >
-        </p>
-        <ul class="flex flex-wrap gap-x-6 gap-y-1 text-label">
-          <li>
-            <a
-              class="-my-3 inline-block py-3 text-base-content no-underline hover:underline aria-[current=page]:underline"
-              href="https://irsync.org/fileset/"
-              >fileset</a
-            >
-          </li>
-          <li>
-            <a
-              class="-my-3 inline-block py-3 text-base-content no-underline hover:underline aria-[current=page]:underline"
-              href="https://irsync.org/filegen/"
-              >filegen</a
-            >
-          </li>
-          <li class="flex items-baseline gap-x-1.5">
-            <a
-              id="docs-link"
-              class="-my-3 inline-block py-3 text-base-content no-underline hover:underline"
-              href="https://irsync.org/book/"
-              >Documentation</a
-            >
-            <!-- On the landing page, the build puts the version switcher
-                 here, as in the book's top bar (site/tools/switcher.py). -->
-            <!-- switcher --><!-- /switcher -->
-          </li>
-          <li>
-            <a
-              class="-my-3 inline-block py-3 text-base-content no-underline hover:underline"
-              href="https://github.com/irsync-dev/irsync"
-              >Source</a
-            >
-          </li>
-        </ul>
-      </nav>
-    </header>
+      
+      <span
+        class="rounded-selector bg-signal px-2 py-0.5 text-small leading-tight font-semibold text-on-signal"
+        >beta</span
+      >
+    </p>
+    <ul class="flex flex-wrap gap-x-6 gap-y-1 text-label">
+      <li>
+        <a
+          class="-my-3 inline-block py-3 text-base-content no-underline hover:underline aria-[current=page]:underline"
+          href="https://irsync.org/fileset/"
+          >fileset</a
+        >
+      </li>
+      <li>
+        <a
+          class="-my-3 inline-block py-3 text-base-content no-underline hover:underline aria-[current=page]:underline"
+          href="https://irsync.org/filegen/"
+          >filegen</a
+        >
+      </li>
+      <li class="flex items-baseline gap-x-1.5">
+        <a
+          id="docs-link"
+          class="-my-3 inline-block py-3 text-base-content no-underline hover:underline"
+          href="https://irsync.org/book/"
+          >Documentation</a
+        >
+        
+        <!-- switcher --><!-- /switcher -->
+      </li>
+      <li>
+        <a
+          class="-my-3 inline-block py-3 text-base-content no-underline hover:underline"
+          href="https://github.com/irsync-dev/irsync"
+          >Source</a
+        >
+      </li>
+    </ul>
+  </nav>
+</header>
 
     <main class="max-w-[46em] pt-4 pb-10 sm:pt-6">
       <h1 id="headline" class="max-w-[18ch] text-display">Install irsync with apt or dnf</h1>
@@ -164,7 +162,7 @@
         <div class="mt-3 overflow-x-auto">
           <table class="w-full border-collapse text-left">
             <thead class="font-condensed text-label">
-              <tr class="border-b-2 border-base-300"><th scope="col" class="py-2 pr-4 font-semibold">Channel</th><th scope="col" class="py-2 pr-4 font-semibold">Releases</th><th scope="col" class="py-2 font-semibold">File for dnf</th></tr>
+              <tr class="border-b border-base-300"><th scope="col" class="py-2 pr-4 font-semibold">Channel</th><th scope="col" class="py-2 pr-4 font-semibold">Releases</th><th scope="col" class="py-2 font-semibold">File for dnf</th></tr>
             </thead>
             <tbody>
               <tr class="border-b border-base-300"><td class="py-2 pr-4"><code>stable</code></td><td class="py-2 pr-4">Stable only</td><td class="py-2"><a href="irsync.repo"><code>irsync.repo</code></a></td></tr>
@@ -195,92 +193,92 @@
     </main>
 
     <footer
-      class="flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-base-300 pt-6 font-display text-small text-muted"
-    >
-      <p class="max-w-[52ch]">
-        irsync is built by
-        <a href="https://github.com/lambdanature/">Michael Wildpaner</a> under
-        the
-        <a href="https://github.com/irsync-dev/irsync/blob/main/LICENSE"
-          >MIT license</a
-        >.
-      </p>
-      <ul class="flex flex-wrap gap-x-6 gap-y-3 sm:gap-y-1">
-        <li><a href="https://irsync.org/book/introduction#get-help">Get help</a></li>
-        <li><a href="https://irsync.org/chat">Chat on Discord</a></li>
-        <li>
-          <a href="mailto:security@irsync.org">Report a security problem</a>
-        </li>
-        <li>
-          <a href="https://dev.irsync.org/dev/contributing/setup"
-            >Contributor guide</a
-          >
-        </li>
-        <li>
-          <a href="https://github.com/irsync-dev/irsync">Source on GitHub</a>
-        </li>
-      </ul>
-    </footer>
+  class="flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-base-300 pt-6 font-display text-small text-muted"
+>
+  <p class="max-w-[52ch]">
+    irsync is built by
+    <a href="https://github.com/lambdanature/">Michael Wildpaner</a> under
+    the
+    <a href="https://github.com/irsync-dev/irsync/blob/main/LICENSE"
+      >MIT license</a
+    >.
+  </p>
+  <ul class="flex flex-wrap gap-x-6 gap-y-3 sm:gap-y-1">
+    <li><a href="https://irsync.org/book/introduction#get-help">Get help</a></li>
+    <li><a href="https://irsync.org/chat">Chat on Discord</a></li>
+    <li>
+      <a href="mailto:security@irsync.org">Report a security problem</a>
+    </li>
+    <li>
+      <a href="https://dev.irsync.org/dev/contributing/setup"
+        >Contributor guide</a
+      >
+    </li>
+    <li>
+      <a href="https://github.com/irsync-dev/irsync">Source on GitHub</a>
+    </li>
+  </ul>
+</footer>
 
     <!-- Where the script below says "Copied" for a screen reader; the
-         change of a button's label is not read out. -->
-    <p id="copy-status" class="sr-only" role="status"></p>
+     change of a button's label is not read out. -->
+<p id="copy-status" class="sr-only" role="status"></p>
 
-    <!-- Adds a copy button to each command (.cmd), and, on the landing page,
-         turns each release version into a button that copies the install
-         command of its channel.
-         Without script the page is the same, minus the buttons: the
-         versions are plain text. On a touch screen the buttons are at least
-         44px high. -->
-    <script>
-      if (navigator.clipboard) {
-        const status = document.getElementById("copy-status");
-        const say = (text) => {
-          status.textContent = text;
-          setTimeout(() => (status.textContent = ""), 1500);
-        };
-        for (const cmd of document.querySelectorAll(".cmd")) {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className =
-            "btn btn-xs h-auto flex-none border-term-muted bg-transparent px-2 py-1 font-display text-small leading-tight font-semibold text-term-ink hover:bg-term-ink hover:text-term pointer-coarse:min-h-11 pointer-coarse:min-w-11";
-          button.textContent = "Copy";
-          button.onclick = () => {
-            // Every command of the strip, one per line, without the prompts.
-            const text = [...cmd.querySelectorAll(".copy")].map((c) => c.textContent).join("\n");
-            navigator.clipboard.writeText(text).then(() => {
-              button.textContent = "Copied";
-              say("Copied");
-              setTimeout(() => (button.textContent = "Copy"), 1500);
-            });
-          };
-          cmd.append(button);
-        }
-        // The install command, ending the way the version's channel needs
-        // (data-tail, written by the build).
-        const tail = document.getElementById("install-tail");
-        for (const version of document.querySelectorAll(".version")) {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className =
-            "btn btn-xs h-auto border-base-300 px-2 py-0.5 [font:inherit] text-base-content pointer-coarse:min-h-11";
-          // Kept here, not read back from the button: a second click while
-          // it says "Copied" must not make that its label.
-          const label = version.textContent;
-          button.textContent = label;
-          button.title = "Copy the install command for " + label;
-          button.onclick = () => {
-            const command = tail.closest(".copy").cloneNode(true);
-            command.querySelector("#install-tail").textContent = version.dataset.tail;
-            navigator.clipboard.writeText(command.textContent).then(() => {
-              button.textContent = "Copied";
-              say("Copied the install command for " + label);
-              setTimeout(() => (button.textContent = label), 1500);
-            });
-          };
-          version.replaceWith(button);
-        }
-      }
-    </script>
+<!-- Adds a copy button to each command (.cmd), and, on the landing page,
+     turns each release version into a button that copies the install
+     command of its channel.
+     Without script the page is the same, minus the buttons: the
+     versions are plain text. On a touch screen the buttons are at least
+     44px high. -->
+<script>
+  if (navigator.clipboard) {
+    const status = document.getElementById("copy-status");
+    const say = (text) => {
+      status.textContent = text;
+      setTimeout(() => (status.textContent = ""), 1500);
+    };
+    for (const cmd of document.querySelectorAll(".cmd")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className =
+        "btn btn-xs h-auto flex-none border-term-muted bg-transparent px-2 py-1 font-display text-small leading-tight font-semibold text-term-ink hover:bg-term-ink hover:text-term pointer-coarse:min-h-11 pointer-coarse:min-w-11";
+      button.textContent = "Copy";
+      button.onclick = () => {
+        // Every command of the strip, one per line, without the prompts.
+        const text = [...cmd.querySelectorAll(".copy")].map((c) => c.textContent).join("\n");
+        navigator.clipboard.writeText(text).then(() => {
+          button.textContent = "Copied";
+          say("Copied");
+          setTimeout(() => (button.textContent = "Copy"), 1500);
+        });
+      };
+      cmd.append(button);
+    }
+    // The install command, ending the way the version's channel needs
+    // (data-tail, written by the build).
+    const tail = document.getElementById("install-tail");
+    for (const version of document.querySelectorAll(".version")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className =
+        "btn btn-xs h-auto border-base-300 px-2 py-0.5 [font:inherit] text-base-content pointer-coarse:min-h-11";
+      // Kept here, not read back from the button: a second click while
+      // it says "Copied" must not make that its label.
+      const label = version.textContent;
+      button.textContent = label;
+      button.title = "Copy the install command for " + label;
+      button.onclick = () => {
+        const command = tail.closest(".copy").cloneNode(true);
+        command.querySelector("#install-tail").textContent = version.dataset.tail;
+        navigator.clipboard.writeText(command.textContent).then(() => {
+          button.textContent = "Copied";
+          say("Copied the install command for " + label);
+          setTimeout(() => (button.textContent = label), 1500);
+        });
+      };
+      version.replaceWith(button);
+    }
+  }
+</script>
   </body>
 </html>
