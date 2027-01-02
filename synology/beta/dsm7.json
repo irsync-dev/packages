@@ -1,0 +1,32 @@
+{
+  "packages": [
+    {
+      "package": "irsync",
+      "version": "0.1.0-13",
+      "dname": "irsync",
+      "desc": "irsync copies a directory tree from one machine to another and keeps the copy up to date. This package runs the irsync daemon and its web admin panel. Release 0.1.0-beta.13.",
+      "link": "https://dist.irsync.org/synology/beta/irsync-0.1.0-beta.13-dsm7-x86_64.spk",
+      "md5": "359b71f35bddfd14a931ac15998d7ff2",
+      "size": 13373440,
+      "thumbnail": [
+        "https://dist.irsync.org/synology/irsync-64.png",
+        "https://dist.irsync.org/synology/irsync-256.png"
+      ],
+      "snapshot": [],
+      "qinst": true,
+      "qupgrade": true,
+      "qstart": true,
+      "start": true,
+      "deppkgs": null,
+      "conflictpkgs": null,
+      "maintainer": "irsync",
+      "maintainer_url": "https://irsync.org",
+      "distributor": "irsync",
+      "distributor_url": "https://irsync.org",
+      "support_url": "https://irsync.org/book/",
+      "changelog": "",
+      "thirdparty": true,
+      "beta": false
+    }
+  ]
+}
